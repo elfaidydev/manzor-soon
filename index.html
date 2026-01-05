@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظور تنموي | قريباً</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <main class="container">
+        <header class="header">
+            <h1 class="brand-name">منظور <span>تنموي</span></h1>
+            <p class="brand-slogan">للخدمات الإدارية والتسويقية</p>
+        </header>
+
+        <section class="countdown-container">
+            <div class="box"><span id="days" class="num">00</span><span class="label">يوم</span></div>
+            <div class="box"><span id="hours" class="num">00</span><span class="label">ساعة</span></div>
+            <div class="box"><span id="minutes" class="num">00</span><span class="label">دقيقة</span></div>
+            <div class="box"><span id="seconds" class="num">00</span><span class="label">ثانية</span></div>
+        </section>
+
+        <section class="notify-section">
+            <form id="notify-form" class="subscribe-form">
+                <input type="text" id="user-contact" placeholder="رقم الجوال أو البريد الإلكتروني.." required>
+                <button type="submit" id="submit-btn">أعلمني عند الانطلاق</button>
+            </form>
+            <p id="form-msg" class="form-msg"></p>
+        </section>
+
+        <footer class="social-section">
+            <div class="social-icons">
+                <a href="https://x.com/4persp" target="_blank" class="icon-link"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.snapchat.com/@persp4" target="_blank" class="icon-link"><i class="fab fa-snapchat"></i></a>
+                <a href="https://wa.me/966538940822" target="_blank" class="icon-link"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </footer>
+    </main>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="dialog-box" id="success-dialog">
+        <div class="dialog-content">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h3>تم تسجيل اهتمامك بنجاح!</h3>
+            <p>شكراً لانضمامك إلينا في رحلة التطور. سنقوم بإبلاغك فور إطلاقنا الرسمي.</p>
+            <button id="close-dialog">حسناً، أترقبكم!</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+:root {
+    --orange: #FB5B21;
+    --dark: #0F0F10;
+    --glass: rgba(255, 255, 255, 0.03);
+    --text: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+.bg-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    height: 80vw;
+    background: var(--orange);
+    filter: blur(150px);
+    opacity: 0.1;
+    z-index: -1;
+    animation: pulseGlow 8s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { opacity: 0.08; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0.15; transform: translate(-48%, -52%) scale(1.2); }
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-name {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.brand-name span {
+    color: var(--orange);
+}
+
+.brand-slogan {
+    color: var(--orange);
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: clamp(30px, 8vw, 60px) 0;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: var(--glass);
+    border: 1px solid rgba(251, 91, 33, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    flex: 1;
+    min-width: 120px;
+    max-width: 160px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.box:hover {
+    border-color: var(--orange);
+    transform: translateY(-5px);
+}
+
+.num {
+    display: block;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--orange);
+}
+
+.label {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.notify-section {
+    margin: 40px auto;
+    max-width: 500px;
+}
+
+.subscribe-form {
+    display: flex;
+    background: var(--glass);
+    padding: 6px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.subscribe-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    outline: none;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.subscribe-form button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.subscribe-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.subscribe-form button:hover:not(:disabled) {
+    background: #e04a16;
+    box-shadow: 0 0 20px rgba(251, 91, 33, 0.4);
+}
+
+.form-msg {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    height: 20px;
+    font-weight: 700;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 6vw, 40px);
+    margin-top: 30px;
+}
+
+.icon-link {
+    color: var(--text);
+    font-size: 1.5rem;
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.icon-link:hover {
+    color: var(--orange);
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.dialog-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(25, 25, 27, 0.95);
+    padding: 40px;
+    border-radius: 25px;
+    border: 2px solid var(--orange);
+    box-shadow: 0 0 40px rgba(251, 91, 33, 0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    z-index: 11;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dialog-box.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #4BB543;
+    margin-bottom: 20px;
+}
+
+.dialog-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.dialog-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.dialog-content button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dialog-content button:hover {
+    background: #e04a16;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(251, 91, 33, 0.4);
+}
+
+@media (max-width: 600px) {
+    .box {
+        min-width: calc(50% - 15px);
+    }
+    .subscribe-form {
+        flex-direction: column;
+        background: transparent;
+        border: none;
+        gap: 10px;
+    }
+    .subscribe-form input {
+        background: var(--glass);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 50px;
+    }
+}
